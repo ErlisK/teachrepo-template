@@ -1,0 +1,30 @@
+title: "My First TeachRepo Course"
+slug: "my-first-course"
+price_cents: 2900
+currency: usd
+version: "1.0.0"
+description: |
+  Replace this with your course description.
+  Markdown is supported here.
+
+  Talk about what students will learn, who it's for,
+  and what makes your course unique.
+repo_url: "https://github.com/yourname/your-course"
+tags: [your-tag-1, your-tag-2]
+
+lessons:
+  - filename: lessons/01-introduction.md
+    title: "Introduction"
+    access: free
+
+  - filename: lessons/02-core-concepts.md
+    title: "Core Concepts"
+    access: paid
+
+  - filename: lessons/03-advanced.md
+    title: "Advanced Patterns"
+    access: paid
+
+  - filename: lessons/04-conclusion.md
+    title: "Conclusion & Next Steps"
+    access: paid
