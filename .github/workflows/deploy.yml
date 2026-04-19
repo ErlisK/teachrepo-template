@@ -1,0 +1,55 @@
+name: Deploy to TeachRepo
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    name: Validate course YAML
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install TeachRepo CLI
+        run: npm install -g @teachrepo/cli
+
+      - name: Validate course.yml
+        run: teachrepo validate
+
+  deploy:
+    name: Import to TeachRepo
+    runs-on: ubuntu-latest
+    needs: validate
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install TeachRepo CLI
+        run: npm install -g @teachrepo/cli
+
+      - name: Import course to TeachRepo
+        env:
+          TEACHREPO_TOKEN: ${{ secrets.TEACHREPO_TOKEN }}
+        run: |
+          teachrepo import \
+            --repo="${{ github.repositoryUrl }}" \
+            --token="$TEACHREPO_TOKEN"
+
+      - name: Comment on PR (dry run)
+        if: github.event_name == 'pull_request'
+        run: |
+          teachrepo validate --verbose
+          echo "✅ Course validated. Ready to merge."
